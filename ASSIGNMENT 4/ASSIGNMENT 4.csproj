@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>ASSIGNMENT_4</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="taskkill /F /IM &quot;$(ProjectName).exe&quot; /T &gt;nul 2&gt;&amp;1 || exit 0&#xD;&#xA;" />
+  </Target>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="taskkill /F /IM &quot;$(ProjectName).exe&quot; /T &gt;nul 2&gt;&amp;1 || exit 0&#xD;&#xA;" />
+  </Target>
+
+</Project>
